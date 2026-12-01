@@ -60,6 +60,16 @@ This is the same **control-table → for-each → parameterized task** pattern u
 ### 6. Materialized views: `sql/Materialised Views`
 - `CREATE OR REPLACE MATERIALIZED VIEW dbacademy.silver.SALES_SUMMARY`: a silver-layer aggregate joining bronze customers and transactions (transactions per country)
 
+### 7. AI Functions: `Notebooks/AI`
+
+| Notebook | What it does |
+|----------|--------------|
+| `ai_functions` | SQL AI Functions on `samples.bakehouse` review and supplier data |
+| `llm_call_openai_client` | Calls an LLM from Python with the OpenAI client through a Databricks endpoint, then does the same in SQL with `ai_query` |
+
+- **General-purpose:** `ai_query`, where you pick the model serving endpoint (`system.ai.gpt-oss-120b`), e.g. summarise each review in 20 words
+- **Task-specific:** Databricks picks the model: `ai_classify` (ingredients into user-defined labels), `ai_analyze_sentiment`, `ai_extract`, `ai_summarize`, `ai_translate`, `ai_mask`, `ai_fix_grammar`, `ai_similarity`
+
 ## Concepts covered
 
 - Delta Lake tables, table history and metadata
@@ -70,6 +80,7 @@ This is the same **control-table → for-each → parameterized task** pattern u
 - Lakeflow Jobs: task values, parameterized tasks, for-each over a dynamic list
 - Bronze → silver layering with materialized views
 - PySpark and Spark SQL side by side
+- SQL AI Functions (`ai_query`, task-specific functions) and calling a Databricks LLM endpoint from Python
 
 ## Repository layout
 
@@ -79,6 +90,7 @@ Notebooks/
 │   ├── Data Ingestion/      # batch, COPY INTO, Auto Loader streaming
 │   └── for_lakeflow_jobs/   # metadata-driven job tasks
 └── files/                   # reading CSV / JSON with PySpark
+├── AI/                      # SQL AI Functions + LLM call from Python
 sql/
 ├── files/                   # querying Parquet directly
 └── Materialised Views/      # Databricks SQL materialized view

@@ -1,0 +1,17 @@
+# .env it must never be committed.
+.env
+.env.*
+
+# Secrets.
+*.secret
+.databricks/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Editor
+.vscode/
